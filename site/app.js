@@ -3,11 +3,12 @@ const gameDialog = document.querySelector('#game-dialog');
 const frameWrap = document.querySelector('#game-frame-wrap');
 let ageConfirmed = false;
 let lastPlayButton;
+let storyMode = false;
 
 function openGame() {
   const frame = document.createElement('iframe');
-  frame.title = 'Velvet Afterhours Ren’Py game';
-  frame.src = 'game/index.html';
+  frame.title = storyMode ? 'Velvet Afterhours story' : 'Vesper Bay 3D sandbox';
+  frame.src = storyMode ? 'game/index.html' : 'village/index.html';
   frame.allow = 'autoplay; fullscreen';
   frame.allowFullscreen = true;
   frameWrap.replaceChildren(frame);
@@ -17,6 +18,15 @@ function openGame() {
 document.querySelectorAll('[data-play]').forEach(button => {
   button.addEventListener('click', () => {
     lastPlayButton = button;
+    storyMode = false;
+    if (ageConfirmed) openGame();
+    else ageDialog.showModal();
+  });
+});
+document.querySelectorAll('[data-story]').forEach(button => {
+  button.addEventListener('click', () => {
+    lastPlayButton = button;
+    storyMode = true;
     if (ageConfirmed) openGame();
     else ageDialog.showModal();
   });

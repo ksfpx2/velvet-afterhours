@@ -1,0 +1,8 @@
+{
+  "name": "vesper-bay",
+  "private": true,
+  "type": "module",
+  "scripts": {"build": "esbuild src.js --bundle --format=esm --minify --outfile=game.js"},
+  "dependencies": {"three": "0.187.0"},
+  "devDependencies": {"esbuild": "0.28.2"}
+}
