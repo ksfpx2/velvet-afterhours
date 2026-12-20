@@ -1,4 +1,4 @@
-const asset=name=>'velvet/assets/'+name+'.webp';
+const asset=name=>'velvet/assets/'+name+(name.startsWith('mara-wrap')?'.svg':'.webp');
 const names=new Set(['vera','vera-formal']);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const ease=t=>1-Math.pow(1-clamp(t,0,1),3);
@@ -16,9 +16,11 @@ export class Stage{
   constructor(){
     this.canvas=document.querySelector('#cast');this.fallback=document.querySelector('#fallback');
     this.iris=document.querySelector('#iris');this.bgs=[document.querySelector('#bg0'),document.querySelector('#bg1')];
+    this.robeFallback=document.querySelector('#robe-fallback');
     this.textures=new Map();this.ready=new Map();this.pointer=[0,0];this.still=false;this.room='';this.bg=0;
     this.current=null;this.previous=null;this.x=.74;this.target=.74;this.startX=.74;this.changed=0;
     this.serial=0;this.irisAnimation=null;this.irisTimer=null;
+    this.robe=null;this.oldRobe=null;this.robeSerial=0;this.robeChanged=0;
     try{this.initGL();}catch(e){console.warn('Using image fallback',e);this.gl=null;}
     window.addEventListener('pointermove',e=>{
       this.pointer=[e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1];
@@ -95,9 +97,22 @@ export class Stage{
     for(const n of ['vera-formal','vera-formal-smile','vera-formal-talk','vera-formal-smirk','vera-formal-blink',
       'vera','vera-smile','vera-talk','vera-smirk','vera-blink','mara','mara-suite'])
       this.texture(n).catch(()=>{});
-    for(const n of ['lounge','suite','hall','iris-idle_down','iris-idle_side','iris-run'])image(n).catch(()=>{});
+    for(const n of ['lounge','suite','hall','iris-idle_down','iris-idle_side','iris-run','mara-wrap','mara-wrap-open'])
+      (n.startsWith('mara-wrap')?this.texture(n):image(n)).catch(()=>{});
   }
-  select(room,actor,pose='hold',cue='hold'){
+  setWardrobe(wardrobe){
+    const serial=++this.robeSerial;
+    document.getElementById('privacy-curtain').classList.toggle('closed',wardrobe==='private');
+    const name=wardrobe==='wrapped'?'mara-wrap':wardrobe==='open'?'mara-wrap-open':null;
+    const apply=tex=>{
+      if(serial!==this.robeSerial||this.robe?.name===tex?.name)return;
+      this.oldRobe=this.robe;this.robe=tex;this.robeChanged=performance.now();
+    };
+    if(name)this.texture(name).then(apply).catch(()=>{});else apply(null);
+  }
+  select(room,actor,pose='hold',cue='hold',wardrobe=null){
+    this.setWardrobe(wardrobe);
+    if(actor!=='mara'){this.robe=null;this.oldRobe=null;}
     const serial=++this.serial;
     if(room!==this.room){
       this.room=room;const next=1-this.bg;
@@ -171,10 +186,21 @@ export class Stage{
         const blink=this.current&&names.has(this.actor)&&!this.still&&now%4700<135;
         const face=blink?this.ready.get(this.actor+'-blink')||this.current:this.current;
         this.draw(face,fade,w,h,now);
+        const robeFade=this.still?1:ease((now-this.robeChanged)/600);
+        this.draw(this.oldRobe,1-robeFade,w,h,now);
+        this.draw(this.robe,robeFade,w,h,now);
       }
     }else if(this.current&&!this.isIris){
       const [x,y,rw,rh]=this.rect(this.current,w,h,this.x);
       Object.assign(this.fallback.style,{left:x+'px',top:y+'px',width:rw+'px',height:rh+'px'});
+      if(this.robe){
+        if(this.robeFallback.dataset.name!==this.robe.name){
+          this.robeFallback.src=asset(this.robe.name);this.robeFallback.dataset.name=this.robe.name;
+        }
+        Object.assign(this.robeFallback.style,{display:'block',left:x+'px',top:y+'px',width:rw+'px',height:rh+'px'});
+      }else this.robeFallback.style.display='none';
+    }else if(!this.gl){
+      this.robeFallback.style.display='none';
     }
     const pan=this.still?0:1;
     this.bgs.forEach((b,i)=>{

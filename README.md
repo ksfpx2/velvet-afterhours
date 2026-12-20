@@ -2,6 +2,8 @@
 
 A cinematic, browser-based visual novel for adults. Explore a private club through branching conversations, animated character portraits, a frame-animated performer and changing scenes.
 
+The story now includes 54 scenes, interactive wardrobe choices in Mara’s suite, and a Lust meter. Flirtatious choices earn points once per choice and unlock optional invitations. You can always decline a scene. Complete outfit changes take place behind a privacy curtain.
+
 ## Play
 
 Open [Velvet Afterhours](https://ksfpx2.github.io/velvet-afterhours/). Select **Begin story** and confirm the adult content notice. Use **Next** or Space to advance, and select a response when choices appear.
