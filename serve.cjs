@@ -6,7 +6,7 @@ const root = path.join(__dirname, 'site');
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.json': 'application/json',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.json': 'application/json',
   '.wasm': 'application/wasm', '.zip': 'application/zip'
 };
 http.createServer((req, res) => {

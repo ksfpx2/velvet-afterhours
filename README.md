@@ -1,26 +1,26 @@
 # Velvet Afterhours
 
-Vesper Bay is a browser-based 3D village sandbox. The original Ren’Py visual novel remains available from the website.
+A cinematic, browser-based visual novel for adults. Explore a private club through branching conversations, animated character portraits, a frame-animated performer and changing scenes.
 
 ## Play
 
-Open [the GitHub Pages site](https://ksfpx2.github.io/velvet-afterhours/) and select **Play in browser**.
+Open [Velvet Afterhours](https://ksfpx2.github.io/velvet-afterhours/). Select **Begin story** and confirm the adult content notice. Use **Next** or Space to advance, and select a response when choices appear.
 
-Use WASD or the arrow keys to walk, click the ground to move, or select a destination on the map. Press E near a person or location to interact. The map shows villagers in pink. Click a pink dot to walk toward them.
-
-Plant, water and harvest crops, fish at the dock, buy seeds, sell fish and craft a fishing rod. Conversations raise relationship levels. Time advances through five slots as you perform activities. Progress saves in browser storage.
+The game supports automatic and manual saves in browser storage, scene gallery unlocks, optional ambient sound and motion settings. Use the brand button to return to the title. All characters are fictional adults. The story includes consensual BDSM themes and suggestive romance, with intimate scenes fading to black.
 
 ## Project layout
 
-- `site/village/` contains the 3D sandbox and its bundled browser code.
-- `site/game/` contains the original compiled Ren’Py game.
-- `renpy/` contains the editable Ren’Py project.
+- `site/index.html` opens the cinematic edition.
+- `site/velvet/` contains the story, rendering, sound, styles and artwork.
+- `site/archive.html` links to the earlier village and Ren’Py builds.
+- `site/village/` contains the earlier 3D sandbox.
+- `site/game/` and `renpy/` contain the original Ren’Py build and source.
 - `.github/workflows/pages.yml` publishes `site/` to GitHub Pages.
 
-## Develop
+The portraits use layered expressions and animated mesh motion. Iris uses frame-based animation. WebGL is optional, with a static portrait fallback on unsupported devices.
 
-Run `node serve.cjs` to serve the site at http://127.0.0.1:8080. Local execution is optional for players.
+## Development
 
-To rebuild the 3D bundle, run `npm install` and `npm run build` inside `site/village/`. The checked-in bundle lets GitHub Pages serve the game without a build step. Asset credits are in `site/village/ASSETS.md`.
+Serve the site with `node serve.cjs` and open http://127.0.0.1:8080. Players can use the published site without installing anything.
 
-The sandbox uses WebGL and requires a modern browser. The original Ren’Py game was built with Ren’Py 8.6.2 and matching Web Platform Support.
+Artwork credits and licenses are in [site/velvet/CREDITS.md](site/velvet/CREDITS.md).
