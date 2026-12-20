@@ -48,7 +48,7 @@ function stopAuto(){auto=false;$('auto-btn').setAttribute('aria-pressed','false'
 function showTitle(){
   stopTimers();stopAuto();mode='title';preview?.remove();preview=null;
   document.body.classList.remove('playing');$('title-screen').hidden=false;$('story-screen').hidden=true;
-  stage.select('lounge','vera-formal','smile');labelCast('vera-formal');$('cast-label').hidden=false;updateContinue();
+  stage.select('lounge','vera','smirk');labelCast('vera');$('cast-label').hidden=false;updateContinue();
 }
 function enterStory(s){
   if(!valid(s))return;
