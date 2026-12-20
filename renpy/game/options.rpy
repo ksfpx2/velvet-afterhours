@@ -1,0 +1,9 @@
+define config.name = "Velvet Afterhours"
+define config.version = "0.1.0"
+define config.has_sound = True
+define config.has_music = False
+define config.has_voice = False
+define build.name = "VelvetAfterhours"
+define build.version = "0.1.0"
+define gui.show_name = True
+define gui.about = "Velvet Afterhours\nAn original interactive noir romance. Prototype edition."

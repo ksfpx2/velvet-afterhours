@@ -1,0 +1,5 @@
+renpy/game/cache/
+renpy/game/saves/
+renpy/log.txt
+renpy/traceback.txt
+renpy/errors.txt

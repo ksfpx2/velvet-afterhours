@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14121b">
+  <meta name="description" content="Velvet Afterhours is a browser-based noir romance visual novel. Enter the Vesper Hotel after dark.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Velvet Afterhours — Interactive Visual Novel</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="Velvet Afterhours home">
+        <img src="assets/mark.svg" width="38" height="44" alt="">
+        <span>Velvet <em>Afterhours</em></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#story">The story</a>
+        <a href="#how-to-play">How to play</a>
+        <button class="nav-play" data-play>Play game <span aria-hidden="true">↗</span></button>
+      </nav>
+    </div>
+  </header>
+  <main id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-art" src="assets/terrace.png" alt="">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="line"></span> INTERACTIVE VISUAL NOVEL</div>
+        <h1 id="hero-title">Velvet<br><em>Afterhours</em></h1>
+        <p>One hotel. Two strangers. A night full of choices.</p>
+        <div class="hero-actions">
+          <button class="primary" data-play><span class="play-icon" aria-hidden="true"></span> Play in browser</button>
+          <span class="no-download">No download required</span>
+        </div>
+      </div>
+      <div class="art-caption"><span class="caption-dot"></span> VESPER HOTEL · 11:47 PM</div>
+    </section>
+    <section id="story" class="story-section content-width" aria-labelledby="story-title">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span class="line"></span> THE STORY</div>
+          <h2 id="story-title">A city after dark.</h2>
+        </div>
+        <span class="edition">PROTOTYPE · 01</span>
+      </div>
+      <div class="chapter-card">
+        <div class="chapter-copy">
+          <span class="chapter-label">CHAPTER 01</span>
+          <h3>The Invitation</h3>
+          <p>At the Vesper Hotel, a late-night invitation opens the door to a private lounge and a conversation that could change everything.</p>
+          <div class="tags"><span>Noir romance</span><span>Branching story</span><span>18+</span></div>
+        </div>
+        <img src="assets/lounge.png" alt="Illustrated Vesper Hotel lounge overlooking the city">
+      </div>
+    </section>
+    <section id="how-to-play" class="how-section content-width" aria-labelledby="how-title">
+      <div class="eyebrow"><span class="line"></span> GAME GUIDE</div>
+      <h2 id="how-title">How to play</h2>
+      <div class="guide-grid">
+        <div><span class="step">01</span><h3>Enter the story</h3><p>Confirm you’re 18 or older and launch the game in your browser.</p></div>
+        <div><span class="step">02</span><h3>Make choices</h3><p>Click or tap to advance dialogue. Select a response when a choice appears.</p></div>
+        <div><span class="step">03</span><h3>Explore routes</h3><p>Use the game menu to save or load, and replay to discover another ending.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="content-width footer"><span>Velvet Afterhours</span><span>Interactive fiction · Prototype v0.1</span></footer>
+  <dialog id="age-dialog" aria-labelledby="age-title">
+    <div class="dialog-inner">
+      <img src="assets/mark.svg" width="38" height="44" alt="">
+      <div class="eyebrow">MATURE AUDIENCE</div>
+      <h2 id="age-title">Before you enter</h2>
+      <p>This visual novel is intended for adults 18 and over. It contains romantic themes and references to intimacy.</p>
+      <div class="dialog-actions">
+        <button class="primary" id="confirm-age">I’m 18 or older</button>
+        <button class="secondary" id="cancel-age">Go back</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="game-dialog" aria-labelledby="game-title">
+    <div class="game-shell">
+      <div class="game-bar"><div><span class="eyebrow">NOW PLAYING</span><strong id="game-title">Velvet Afterhours</strong></div>
+        <button id="close-game" class="secondary">Close game <span aria-hidden="true">×</span></button>
+      </div>
+      <div id="game-frame-wrap"></div>
+    </div>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
