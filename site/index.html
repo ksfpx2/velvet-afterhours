@@ -37,11 +37,30 @@
       <p class="tagline">An invitation to the room behind the velvet door.</p>
       <div class="title-rule"><i>✦</i></div>
       <div class="title-menu">
-        <button id="new-btn" class="primary"><span>Begin story</span><b>→</b></button>
-        <button id="continue-btn" class="menu-link" disabled>Continue</button>
+        <button id="club-new-btn" class="primary"><span>Explore the club</span><b>→</b></button>
+        <button id="club-continue-btn" class="menu-link" hidden>Continue club evening</button>
+        <button id="new-btn" class="menu-link">Story mode</button>
+        <button id="continue-btn" class="menu-link" disabled>Continue story</button>
         <button id="gallery-btn" class="menu-link">Scene gallery</button>
       </div>
       <div class="rating">18+ <span>Adult themes · Consensual romance</span></div>
+    </section>
+    <section id="club-screen" hidden>
+      <div class="scene-heading"><span id="club-clock"></span><i></i><span id="club-location"></span></div>
+      <div class="club-profile"><strong id="club-person"></strong><span id="club-stats"></span></div>
+      <div class="dialogue club-dialogue" aria-live="polite">
+        <div class="speaker-row"><span id="club-speaker"></span><span>CLUB EXPLORATION</span></div>
+        <p id="club-line"></p>
+        <div id="club-choices" class="choices"></div>
+        <div class="dialogue-footer">
+          <div class="story-tools">
+            <button id="club-map">⌖ Map</button>
+            <button id="club-journal">Journal</button>
+            <button id="club-home">Interactions</button>
+            <button id="club-end">End evening</button>
+          </div>
+        </div>
+      </div>
     </section>
     <section id="story-screen" hidden>
       <div class="scene-heading"><span id="chapter"></span><i></i><span id="location"></span></div>

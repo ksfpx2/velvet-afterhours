@@ -1,6 +1,8 @@
 import {Stage} from './stage.js';
 import {Ambience} from './audio.js';
 import {nodes,gallery} from './story.js';
+import {ClubUI} from './club-ui.js';
+import {newClub,validClub} from './club.js';
 
 const $=id=>document.getElementById(id);
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('velvet2-'+key))??fallback;}catch{return fallback;}};
@@ -8,7 +10,12 @@ const write=(key,value)=>{try{localStorage.setItem('velvet2-'+key,JSON.stringify
 const stage=new Stage(),audio=new Ambience();
 const settings={motion:!matchMedia('(prefers-reduced-motion: reduce)').matches,type:true,volume:.23,...read('settings',{})};
 let saveData=read('auto',null),slots=read('slots',[null,null,null]),seen=new Set(read('seen',[]));
+let clubData=read('club',null);
 let state=null,mode='title',auto=false,autoTimer=0,typing=0,fullLine='',lineDone=true,noticeTimer=0,preview=null;
+const club=new ClubUI(stage,{
+  save:s=>{clubData=structuredClone(s);write('club',clubData);updateContinue();},
+  exit:()=>showTitle(),chime:()=>audio.chime()
+});
 const castNames={
   'vera-formal':['Vera Ash','DIRECTOR · 35'],
   vera:['Vera Ash','DIRECTOR · 35'],
@@ -41,7 +48,10 @@ function persist(){
   if(!state)return;
   saveData=structuredClone(state);write('auto',saveData);write('seen',[...seen]);updateContinue();
 }
-function updateContinue(){$('continue-btn').disabled=!valid(saveData);}
+function updateContinue(){
+  $('continue-btn').disabled=!valid(saveData);
+  $('club-continue-btn').hidden=!validClub(clubData);
+}
 function labelCast(actor){
   const [name,sub]=castNames[actor]||castNames.vera;
   const label=$('cast-label');label.replaceChildren();
@@ -52,6 +62,7 @@ function stopAuto(){auto=false;$('auto-btn').setAttribute('aria-pressed','false'
 function showTitle(){
   stopTimers();stopAuto();mode='title';preview?.remove();preview=null;
   document.body.classList.remove('playing');$('title-screen').hidden=false;$('story-screen').hidden=true;
+  $('club-screen').hidden=true;
   $('cinema').classList.remove('dimmed');
   stage.select('lounge','vera','smirk');labelCast('vera');$('cast-label').hidden=false;updateContinue();updateLust();
 }
@@ -165,6 +176,20 @@ function begin(){
   });
 }
 $('new-btn').onclick=begin;
+$('club-new-btn').onclick=()=>adultGate(()=>{
+  if(validClub(clubData)&&!clubData.ended){
+    const root=modal('CLUB EXPLORATION','Start a new evening?','Your current club autosave will be replaced.');
+    actions(root,[['Start new evening',()=>{closeModal();startClub(newClub());}],['Cancel',closeModal]]);
+  }else startClub(newClub());
+});
+function startClub(s){
+  stopTimers();stopAuto();mode='club';document.body.classList.add('playing');
+  $('title-screen').hidden=true;$('story-screen').hidden=true;$('club-screen').hidden=false;$('cast-label').hidden=true;
+  club.start(s);
+}
+$('club-continue-btn').onclick=()=>adultGate(()=>startClub(clubData));
+$('club-map').onclick=()=>club.map();$('club-journal').onclick=()=>club.journal();
+$('club-home').onclick=()=>club.home();$('club-end').onclick=()=>club.end();
 $('continue-btn').onclick=()=>adultGate(()=>enterStory(saveData));
 $('next-btn').onclick=advance;$('back-btn').onclick=back;
 $('auto-btn').onclick=()=>{
