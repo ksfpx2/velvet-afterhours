@@ -3,6 +3,15 @@ define n = Character(None)
 
 image bg terrace = im.Scale("terrace.png", 1280, 720)
 image bg lounge = im.Scale("lounge.png", 1280, 720)
+image mara portrait = Composite(
+    (590, 594),
+    (0, 0), Solid("#ba8662", xysize=(590, 594)),
+    (4, 4), Transform("mara-portrait.png", xysize=(582, 586))
+)
+
+transform mara_position:
+    xalign 0.88
+    yalign 0.03
 
 default trust = 0
 
@@ -12,6 +21,8 @@ label start:
     n "11:47 PM. The rooftop of the Vesper Hotel."
     n "Below the terrace, the city glows like a secret someone forgot to keep."
     n "Mara Vale, the hotel's thirty-two-year-old owner, waits beside the brass railing."
+    show mara portrait at mara_position
+    with dissolve
     m "You came. I wasn't certain you would."
     menu:
         "I wanted to see you.":
@@ -28,6 +39,7 @@ label start:
         "Ask what is inside.":
             m "A few old letters. And a story I've never told anyone."
     scene bg lounge
+    show mara portrait at mara_position
     with dissolve
     n "The private lounge smells of cedar and rain."
     m "I used to think keeping this place meant keeping everyone at a distance."
